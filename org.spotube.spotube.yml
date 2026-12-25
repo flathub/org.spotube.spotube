@@ -27,70 +27,17 @@ cleanup:
   - '*.a'
 
 modules:
-  - name: vlc
-    build-options:
-      env:
-        BUILDCC: gcc -std=gnu11
-    config-opts:
-      - --disable-vlc
-      - --disable-qt
-      - --disable-skins2
-      - --disable-ncurses
-      - --disable-lua
-      - --disable-a52
-      - --disable-dbus
-      - --disable-xcb
-      - --disable-xvideo
-      - --disable-wayland
-      - --disable-vdpau
-      - --disable-libva
-      - --disable-gles2
-      - --disable-sdl-image
-      - --disable-chromecast
-      - --disable-udev
-      - --disable-v4l2
-      - --disable-dc1394
-      - --disable-dv1394
-      - --disable-linsys
-      - --disable-dvbpsi
-      - --disable-bluray
-      - --disable-dvdread
-      - --disable-dvdnav
-      - --disable-vcd
-      - --disable-libcddb
-      - --disable-screen
-      - --disable-addonmanagermodules
-      - --disable-update-check
-    cleanup:
-      - /share/applications
-      - /share/icons
-      - /share/kde4
-      - /share/metainfo
-      - /share/solid
-      - /share/vlc
-    sources:
-      - type: archive
-        url: https://download.videolan.org/pub/videolan/vlc/3.0.24/vlc-3.0.24.tar.xz
-        sha256: e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf
-        x-checker-data:
-          type: anitya
-          project-id: 6504
-          stable-only: true
-          versions:
-            <: '4.0'
-          url-template: https://download.videolan.org/pub/videolan/vlc/$version/vlc-$version.tar.xz
-
   - name: spotube
     buildsystem: simple
     build-commands:
+      - install -d ${FLATPAK_DEST}/lib ${FLATPAK_DEST}/bin ${FLATPAK_DEST}/share
       - cp -a app ${FLATPAK_DEST}/lib/spotube
-      - install -d ${FLATPAK_DEST}/bin
       - ln -s ../lib/spotube/spotube ${FLATPAK_DEST}/bin/spotube
       - cp -a share/. ${FLATPAK_DEST}/share/
     sources:
       - type: archive
-        url: https://github.com/team-spotube/spotube/releases/download/v6.2.0/spotube-linux-6.2.0-x86_64.tar.xz
-        sha256: 14de5a811391370278c4598a095fef094cb54bed28b1e34a25fc83d1c81b799a
+        url: https://github.com/team-spotube/spotube/releases/download/v6.3.0/spotube-linux-6.3.0-x86_64.tar.xz
+        sha256: c6edd64a9b37b7a14b72c3b96e9dd588ec51726705238bc77af84b168530e39f
         only-arches:
           - x86_64
         x-checker-data:
@@ -100,8 +47,8 @@ modules:
           asset-name: 'spotube-linux-${version}-x86_64.tar.xz'
           is-main-source: true
       - type: archive
-        url: https://github.com/team-spotube/spotube/releases/download/v6.2.0/spotube-linux-6.2.0-aarch64.tar.xz
-        sha256: 1a5763a52ca0ed9d843a2941cca7fe34dcc12f131692771a00b7fd5597fdc26d
+        url: https://github.com/team-spotube/spotube/releases/download/v6.3.0/spotube-linux-6.3.0-aarch64.tar.xz
+        sha256: d100fc2362ee2c49a381b64bb0192bb0109936e2ce1a3ec11f04f2a14fc679d2
         only-arches:
           - aarch64
         x-checker-data:
@@ -109,3 +56,4 @@ modules:
           repo: team-spotube/spotube
           tag-pattern: '^v([0-9.]+)$'
           asset-name: 'spotube-linux-${version}-aarch64.tar.xz'
+
